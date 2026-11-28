@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+anthropic>=2.14
+pydantic>=2
+pytest
+httpx

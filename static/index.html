@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claims Triage</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --text:#1c2230; --muted:#667085; --line:#e3e6eb;
+          --high:#c0392b; --med:#d68910; --low:#1e8449; --accent:#2457d6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:14px 20px; background:#1c2230; color:#fff; display:flex; gap:12px; align-items:baseline; }
+  header h1 { margin:0; font-size:18px; } header span { color:#aab; font-size:13px; }
+  main { display:grid; grid-template-columns: 380px 1fr; gap:16px; padding:16px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; margin-bottom:16px; }
+  h2 { font-size:14px; margin:0 0 10px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  textarea { width:100%; font:13px/1.4 ui-monospace, monospace; border:1px solid var(--line); border-radius:6px; padding:8px; }
+  button { font:inherit; border:1px solid var(--line); background:#fff; border-radius:6px; padding:6px 12px; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button.danger { color:var(--high); border-color:var(--high); }
+  button:disabled { opacity:.5; cursor:default; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:600; background:#eef; }
+  .u-high { background:#fdecea; color:var(--high); } .u-medium { background:#fef5e7; color:var(--med); }
+  .u-low { background:#e9f7ef; color:var(--low); } .warn { background:#fff3cd; color:#8a6d00; }
+  .st-sent { background:#e9f7ef; color:var(--low); } .st-rejected { background:#eee; color:#555; }
+  .stats { display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; }
+  .stat { text-align:center; } .stat b { display:block; font-size:22px; }
+  .queue-item { padding:8px; border-bottom:1px solid var(--line); cursor:pointer; }
+  .queue-item:hover, .queue-item.active { background:#f0f4ff; }
+  .escalation { background:var(--high); color:#fff; padding:10px 14px; border-radius:6px; font-weight:600; margin-bottom:12px; }
+  table.fields { width:100%; border-collapse:collapse; } table.fields td { padding:4px 6px; border-bottom:1px solid var(--line); }
+  table.fields td:first-child { color:var(--muted); width:40%; }
+  .missing { color:var(--high); }
+  .log { font:12px ui-monospace, monospace; } .log div { padding:3px 0; border-bottom:1px dashed var(--line); }
+  .muted { color:var(--muted); } .empty { color:var(--muted); padding:30px; text-align:center; }
+  pre.email { white-space:pre-wrap; background:#fafbfc; border:1px solid var(--line); padding:8px; border-radius:6px; max-height:180px; overflow:auto; }
+</style>
+</head>
+<body>
+<header><h1>Claims Triage Agent</h1><span>AI drafts, a human decides</span></header>
+<main>
+  <section>
+    <div class="card">
+      <h2>New claim email</h2>
+      <div class="row" id="sampleButtons" style="margin:0 0 8px"></div>
+      <textarea id="emailText" rows="9" placeholder="Paste a claim email here..."></textarea>
+      <div class="row">
+        <input id="sender" placeholder="Sender email (optional)" style="flex:1;padding:6px;border:1px solid var(--line);border-radius:6px">
+        <button class="primary" id="submitBtn">Triage</button>
+      </div>
+      <div id="submitStatus" class="muted" style="margin-top:6px"></div>
+    </div>
+    <div class="card">
+      <h2>Dashboard</h2>
+      <div class="stats" id="stats"></div>
+      <div id="statsDetail" class="muted" style="margin-top:8px;font-size:12px"></div>
+    </div>
+    <div class="card">
+      <h2>Queue</h2>
+      <div id="queue"></div>
+    </div>
+  </section>
+  <section id="detail"><div class="card empty">Select or submit a claim to see the triage.</div></section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
