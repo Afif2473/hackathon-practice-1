@@ -1,0 +1,11 @@
+[
+  {"id": "01-pile", "text": "Every insurance claim begins as an email, and they arrive all day."},
+  {"id": "02-buried", "text": "In a single queue, the most urgent claim looks like any other. An injury can wait behind a scratched bumper."},
+  {"id": "03-title", "text": "We built the Claims Triage Agent. AI reads the claim. A person makes the decision."},
+  {"id": "04-claude", "text": "Claude classifies the claim, extracts the key details, lists what is missing, and drafts a reply to the customer."},
+  {"id": "05-rules", "text": "Then plain code takes over. Words like injury or total loss raise urgency to high, and urgency is never lowered."},
+  {"id": "06-queue", "text": "Urgent claims are escalated to the top of the queue, so the right person sees them first."},
+  {"id": "07-gate", "text": "Nothing is sent without a team lead's approval. They can approve, edit or reject, and every decision is recorded in an audit log."},
+  {"id": "08-fallback", "text": "If the AI fails, the system falls back to a safe reply and flags the claim for human review."},
+  {"id": "09-close", "text": "Faster triage, with the same accountability."}
+]

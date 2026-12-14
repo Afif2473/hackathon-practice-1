@@ -4,6 +4,8 @@ AI-assisted triage for insurance claim emails, with a human still in control.
 
 A claim email comes in, Claude classifies it and drafts a reply, a team lead approves, edits or rejects the draft, and the approved reply is "sent" (simulated). Every step is logged with a UTC timestamp.
 
+<video controls src="my-video/out/claims-triage.mp4" title="Title"></video>
+
 ## Quick start
 
 ```bash
